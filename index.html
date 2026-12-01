@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantumPay | The Sovereign Financial Operating System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dynamic Animated Background Canvas -->
+  <canvas id="bgCanvas" class="bg-canvas"></canvas>
+  <div class="ambient-mesh"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-cube"></i></span>
+        Quantum<span>Pay</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#card">Virtual Card</a></li>
+        <li><a href="#swap">Instant Swap</a></li>
+        <li><a href="#activity">Live Stream</a></li>
+        <li><a href="#security">Security</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost">Log In</button>
+        <button class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> Open Account</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="tag-pill"><i class="fa-solid fa-shield-check"></i> SOC-2 TYPE II CERTIFIED • ZERO-KNOWLEDGE LEDGER</div>
+        <h1>Money Moves At The Speed Of <span>Light</span></h1>
+        <p>Global multi-currency accounts, instant crypto-fiat settlement, and zero-fee corporate treasury management in one unified banking protocol.</p>
+        
+        <div class="cta-row">
+          <a href="#swap" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt"></i> Start Swapping Free</a>
+          <a href="#card" class="btn btn-glass btn-lg"><i class="fa-solid fa-credit-card"></i> Get Virtual Card</a>
+        </div>
+
+        <div class="trust-stats">
+          <div class="t-stat">
+            <h4>$42.8B+</h4>
+            <p>Annual Volume</p>
+          </div>
+          <div class="t-stat">
+            <h4>140+</h4>
+            <p>Countries Supported</p>
+          </div>
+          <div class="t-stat">
+            <h4>0.00%</h4>
+            <p>Hidden Spread Fees</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" id="card">
+        <!-- 3D Flippable Hologram Card -->
+        <div class="card-3d-wrapper">
+          <div class="card-3d" id="virtualCard">
+            <div class="card-face card-front">
+              <div class="card-top">
+                <span class="chip-holo"></span>
+                <span class="contactless"><i class="fa-solid fa-wifi"></i></span>
+              </div>
+              <div class="card-number">4920 •••• •••• 8841</div>
+              <div class="card-bottom">
+                <div class="card-holder">
+                  <span class="lbl">CARDHOLDER</span>
+                  <span class="val">ALEXANDER MERCER</span>
+                </div>
+                <div class="card-exp">
+                  <span class="lbl">EXPIRES</span>
+                  <span class="val">09/29</span>
+                </div>
+                <div class="card-brand"><i class="fa-brands fa-cc-visa"></i></div>
+              </div>
+            </div>
+            <div class="card-face card-back">
+              <div class="magnetic-strip"></div>
+              <div class="cvv-box">
+                <span class="lbl">SECURITY CODE</span>
+                <span class="val">792</span>
+              </div>
+              <p class="card-terms">Issued by Quantum Sovereign Bank under license by FinCEN. Protected with 4096-bit post-quantum lattice encryption.</p>
+            </div>
+          </div>
+          <p class="card-hint"><i class="fa-solid fa-arrows-rotate"></i> Hover or tap card to flip</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Swap Widget Section -->
+  <section class="swap-section" id="swap">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">INSTANT SETTLEMENT</span>
+        <h2>Cross-Border Currency & Crypto Swap</h2>
+        <p>Real-time algorithmic routing across 12 deep liquidity pools.</p>
+      </div>
+
+      <div class="swap-card">
+        <div class="swap-box">
+          <div class="swap-input-row">
+            <div class="input-col">
+              <label>You Send</label>
+              <input type="number" id="sendAmount" value="2500" min="1">
+            </div>
+            <div class="select-col">
+              <select id="sendCurrency">
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="swap-divider">
+            <button class="swap-flip-btn" id="swapReverseBtn"><i class="fa-solid fa-arrow-down-up-across-line"></i></button>
+            <div class="rate-indicator" id="rateText">1 USD = 0.000015 BTC</div>
+          </div>
+
+          <div class="swap-input-row">
+            <div class="input-col">
+              <label>You Receive (Estimated)</label>
+              <input type="text" id="receiveAmount" value="0.0375" readonly>
+            </div>
+            <div class="select-col">
+              <select id="receiveCurrency">
+                <option value="BTC">BTC - Bitcoin</option>
+                <option value="ETH">ETH - Ethereum</option>
+                <option value="SOL">SOL - Solana</option>
+                <option value="EUR">EUR - Euro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="swap-details">
+            <div class="detail-line"><span>Network Gas Fee</span><span class="green-text">FREE (Subsidized)</span></div>
+            <div class="detail-line"><span>Guaranteed Slippage</span><span>&lt; 0.01%</span></div>
+            <div class="detail-line"><span>Settlement Speed</span><span>~ 400 Milliseconds</span></div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="alert('Swap executed successfully at zero slippage!');"><i class="fa-solid fa-bolt"></i> Execute Instant Swap</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulated Live Activity Feed -->
+  <section class="activity-section" id="activity">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">TRANSACTION LEDGER</span>
+        <h2>Live Global Stream</h2>
+        <p>Streaming decentralized settlements executed across our high-throughput consensus layer.</p>
+      </div>
+
+      <div class="ticker-box">
+        <div class="ticker-header">
+          <span>TX HASH</span>
+          <span>SENDER / RECIPIENT</span>
+          <span>ASSET</span>
+          <span>AMOUNT</span>
+          <span>LATENCY</span>
+        </div>
+        <div class="ticker-list" id="tickerList">
+          <!-- Dynamic JS feeds into here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Matrix -->
+  <section class="security-section" id="security">
+    <div class="container">
+      <div class="sec-grid">
+        <div class="sec-card">
+          <i class="fa-solid fa-key-skeleton-left-right sec-icon"></i>
+          <h3>Multi-Party Computation (MPC)</h3>
+          <p>Private keys are never assembled in a single location. Shards are computed ephemerally across distinct secure hardware enclaves.</p>
+        </div>
+        <div class="sec-card">
+          <i class="fa-solid fa-fingerprint sec-icon"></i>
+          <h3>Biometric Zero-Knowledge</h3>
+          <p>Verify user authenticity and initiate multi-million dollar wire transfers without ever transmitting biometric raw telemetry.</p>
+        </div>
+        <div class="sec-card">
+          <i class="fa-solid fa-vault sec-icon"></i>
+          <h3>FDIC-Insured Vaults</h3>
+          <p>Fiat balances held through our regulated custodian partners are insured up to $5,000,000 per institutional account.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="f-col">
+        <div class="brand">Quantum<span>Pay</span></div>
+        <p>Next-generation financial infrastructure connecting institutional liquidity to consumer agility.</p>
+      </div>
+      <div class="f-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Virtual Metal Cards</a></li>
+          <li><a href="#">Cross-Border Settlement</a></li>
+          <li><a href="#">Treasury Yield</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Compliance</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">FinCEN Disclosures</a></li>
+          <li><a href="#">SOC-2 Reports</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
